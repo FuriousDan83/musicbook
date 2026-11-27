@@ -5,6 +5,7 @@ mod song;
 mod chart_line;
 mod chord;
 
+use crate::chart_line::render_line;
 use crate::chart_line::transpose_line;
 use crate::chord::calculate_shift_index;
 
@@ -38,8 +39,16 @@ fn main() {
                 Some(part) => {
                     println!("{}", part.label);
                     for line in &part.lines {
-                        let trans_line = transpose_line(line, semitone_shift);
-                        println!("{trans_line:?}")
+                        match transpose_line(line, semitone_shift) {
+                            Ok(line) => {
+                                let (c_line, l_line) = render_line(line);
+                                println!("{}\n{}",c_line, l_line);
+                            },
+                            Err(error) => {
+                                eprintln!("{error}");
+                                std::process::exit(1)
+                            }
+                        };
                     }                 
                 }
                 None => eprintln!("Unknown song part '{part_id}'")

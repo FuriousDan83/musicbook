@@ -39,3 +39,28 @@ pub fn transpose_line(line: &str, semitone_shift: isize) -> Result<ChartLine, St
         })
         .collect()
 }
+
+pub fn render_line(line: ChartLine) -> (String, String) {
+    let mut lyric_string = String::new();
+    let mut chord_string = String::new();
+    
+    for piece in line {
+        match piece {
+            LinePiece::Lyric(lyric) => lyric_string.push_str(&lyric),
+            LinePiece::Chord(chord) => {
+                let column = if chord_string.is_empty() {
+                    lyric_string.len()
+                } else {
+                    lyric_string.len().max(chord_string.len() + 1)
+                };
+
+                while chord_string.len() < column {
+                    chord_string.push(' ');
+                }
+                chord_string.push_str(&chord);
+            }
+        }
+    }
+
+    (chord_string, lyric_string)
+}
