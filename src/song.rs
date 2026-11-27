@@ -5,6 +5,7 @@ use serde::{Deserialize};
 #[serde(rename_all = "camelCase")]
 pub struct Song {
     pub song_title: String,
+    pub source_key: String,
     pub song_structure: Vec<String>,
     pub song_parts: HashMap<String, SongPart>
 }

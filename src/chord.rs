@@ -1,14 +1,59 @@
 
-use crate::song::{Chord, ChordPiece::{self, Bassnote, Root}};
+use crate::song::{Chord, ChordPiece::{self}};
 
 const CHROMATIC_SCALE: [&str; 12] = [
     "C", "C#", "D", "D#", "E", "F",
     "F#", "G", "G#", "A", "A#", "B",
 ];
 
-pub fn parse_chord(input_chord: &str) -> Chord {
-    let mut pieces: Vec<ChordPiece> = Vec::new();
+pub fn normalize_notation(note: &str) -> String {
+    let spelling = note.replace('♯', "#").replace('♭', "b");
+    let replacement = match spelling.as_str() {
+        "Cb" => "B",
+        "Db" => "C#",
+        "Eb" => "D#",
+        "Fb" => "E",
+        "Gb" => "F#",
+        "Ab" => "G#",
+        "Bb" => "A#",
+        "B#" => "C",
+        "E#" => "F",
+        _ => return spelling,
+    };
 
+    replacement.to_owned()
+}
+
+pub fn scale_index_lookup(key: &str) -> Result<usize, String> {
+    CHROMATIC_SCALE
+        .iter()
+        .position(|&found_key| found_key == key)
+        .ok_or_else(|| format!("Unkown key '{key}'"))
+}
+
+pub fn calculate_shift_index(source_key: &str, target_key: &str) -> Result<isize, String> {
+    let norm_source_key = normalize_notation(&source_key);
+    let source_idx = match scale_index_lookup(&norm_source_key) {
+        Ok(index) => index,
+        Err(error) => {
+            eprintln!("{error}");
+            std::process::exit(1);
+        }
+    };
+    
+    let norm_target_key = normalize_notation(&target_key);
+    let target_idx = match scale_index_lookup(&norm_target_key) {
+        Ok(index) => index,
+        Err(error) => {
+            eprintln!("{error}");
+            std::process::exit(1);
+        }
+    };
+
+    Ok((target_idx as isize) - (source_idx as isize))
+}
+
+pub fn parse_chord(input_chord: &str) -> Chord {
     let (body, bass) = match input_chord.split_once('/') {
         Some((body, bass)) => (body, Some(bass)),
         None => (input_chord, None)
@@ -48,25 +93,14 @@ pub fn transpose_chord(input_chord: &Chord, semitone_shift: isize) -> Result<Cho
 }
 
 fn transpose_note(note: &str, semitone_shift: isize) -> Result<String, String> {
-    let spelling = note.replace('♯', "#").replace('♭', "b");
-    let lookup_name = match spelling.as_str() {
-        "Cb" => "B",
-        "Db" => "C#",
-        "Eb" => "D#",
-        "Fb" => "E",
-        "Gb" => "F#",
-        "Ab" => "G#",
-        "Bb" => "A#",
-        "B#" => "C",
-        "E#" => "F",
-        name => name,
+    let lookup_name = normalize_notation(note);
+    let index = match scale_index_lookup(&lookup_name) {
+        Ok(index) => index,
+        Err(error) => {
+            eprintln!("Failed index lookup: {error}");
+            std::process::exit(1);
+        }
     };
-
-    let index = CHROMATIC_SCALE
-        .iter()
-        .position(|&name| name == lookup_name)
-        .ok_or_else(|| format!("Unknown note '{note}'"))?;
-
     let scale_len = CHROMATIC_SCALE.len() as isize;
     let shift = semitone_shift.rem_euclid(scale_len);
     let shifted_index = (index as isize + shift).rem_euclid(scale_len) as usize;
