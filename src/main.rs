@@ -16,7 +16,7 @@ fn main() {
       
    match load_song(&file_path) {
       Ok(song) => {
-        println!("{}", song.song_title);
+        println!("{}\n", song.song_title);
         let source_key = song.source_key.as_str();
         let target_key = match env::args().nth(2) {
             Some(arg) => arg,
@@ -30,19 +30,16 @@ fn main() {
                 std::process::exit(1);
             }
         };
-        println!("Calculated semiton shift - { }", semitone_shift);
-
+        
         for part_id in &song.song_structure {
-            println!("Part ID: {part_id}");
-
             match song.lookup(part_id) {
                 Some(part) => {
-                    println!("{}", part.label);
+                    println!("{}\n", part.label);
                     for line in &part.lines {
                         match transpose_line(line, semitone_shift) {
                             Ok(line) => {
                                 let (c_line, l_line) = render_line(line);
-                                println!("{}\n{}",c_line, l_line);
+                                println!("{}\n{}\n",c_line, l_line);
                             },
                             Err(error) => {
                                 eprintln!("{error}");

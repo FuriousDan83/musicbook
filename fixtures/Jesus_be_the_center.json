@@ -1,0 +1,49 @@
+{
+  "songTitle": "Jesus, be the Centre",
+  "artist": "",
+  "sourceKey": "D",
+  "defaultTuning": "E Standard",
+  "defaultTempo": 0,
+  "songParts": {
+      "verse-1": {
+        "kind": "verse",
+        "label": "Verse",
+        "lines": [
+          "[D]Jesus, [G/D]be the ce[D]tre",
+          "[D]Be my s[A7sus4]ource, be my [G/B]light, Jes[D]us"
+        ]
+      },
+      "verse-2": {
+        "kind": "verse",
+        "label": "Verse",
+        "lines": [
+          "[D]Jesus, [G/D]be the ce[D]tre",
+          "[D]Be my h[A7sus4]ope, be my [G/B]song, Jes[D]us"
+        ]
+      },
+      "verse-3": {
+        "kind": "verse",
+        "label": "Verse",
+        "lines": [
+          "[D]Jesus, [G/D]be my vi[D]sion",
+          "[D]Be my [A7sus4]path, be my [G/B]guide, Jes[D]us"
+        ]
+      },
+      "chorus": {
+        "kind": "chorus",
+        "label": "Chorus",
+        "lines": [
+          "Be the [A7sus4]fire, in my hea[D]rt",
+          "Be the w[A7sus4]ind, in these sai[D]ls",
+          "Be the re[A7sus4]ason that I li[Bm7]ve, Je[A7sus4]sus, [G/B]Je-[D]sus"
+        ]
+      }
+  },
+  "songStructure": [
+    "verse-1",
+    "verse-2",
+    "chorus",
+    "verse-3",
+    "chorus"
+  ]
+}
