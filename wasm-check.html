@@ -70,6 +70,7 @@
                 align-items: end;
                 margin-bottom: 0.75rem;
                 line-height: 1.35;
+                padding-inline-start: 2rem;
             }
 
             .segment {
@@ -83,8 +84,14 @@
                 min-width: max-content;
                 padding-right: 0.6rem;
 
-                color: #2563eb;
+                color: #1e40af;
                 font-weight: 700;
+            }
+
+            @media (prefers-color-scheme: dark) {
+                .chord {
+                    color: #93c5fd;
+                }
             }
 
             .lyric {
@@ -128,6 +135,10 @@
                 section {
                     break-inside: avoid;
                 }
+                
+                .chord {
+                    color: #000;
+                }
             }
         </style>
     </head>
@@ -137,20 +148,24 @@
             <h1 id="song-title">Loading song...</h1>
 
             <label>
+                Song
+                <select id="song" disabled></select>
+            </label>
+
+            <label>
                 Key1
                 <select id="key">
                     <option>C</option>
-                    <option>C#</option>
+                    <option value="C#">C♯</option>
                     <option>D</option>
-                    <option>Eb</option>
+                    <option value="Eb">E♭</option>
                     <option>E</option>
                     <option>F</option>
-                    <option>F#</option>
+                    <option value="F#">F♯</option>
                     <option>G</option>
-                    <option>G#</option>
-                    <option>Ab</option>
+                    <option value="Ab">A♭</option>
                     <option>A</option>
-                    <option>Bb</option>
+                    <option value="Bb">B♭</option>
                     <option>B</option>
                 </select>
             </label>
@@ -166,6 +181,7 @@
             const keyElement = document.querySelector("#key");
             const chartElement = document.querySelector("#chart");
             const errorElement = document.querySelector("#error");
+            const songElement = document.querySelector("#song");
 
             let songJson = "";
 
@@ -275,27 +291,65 @@
                 }
             }
 
+            async function loadSong() {
+                songElement.disabled = true;
+                keyElement.disabled = true;
+
+                try {
+                    const response = await fetch(
+                        `./fixtures/${encodeURIComponent(songElement.value)}`
+                    );
+                    if (!response.ok) {
+                        throw new Error(`Could not load the song (HTTP ${response.status})`);
+                    }
+
+                    const json = await response.text();
+                    const song = JSON.parse(json);
+
+                    if (![...keyElement.options].some(option => option.value === song.sourceKey)) {
+                        keyElement.add(new Option(song.sourceKey, song.sourceKey));
+                    }
+
+                    songJson = json;
+                    titleElement.textContent = song.songTitle;
+                    keyElement.value = song.sourceKey;
+                    keyElement.disabled = false;
+                    window.scrollTo(0, 0);
+                    renderChart();
+                } catch (error) {
+                    chartElement.replaceChildren();
+                    titleElement.textContent = "MusicBook";
+                    errorElement.textContent = String(error);
+                    errorElement.hidden = false;
+                } finally {
+                    songElement.disabled = false;
+                }
+            }
+
+
             async function start() {
+                keyElement.disabled = true;
+
                 try {
                     await init();
 
-                    const response = await fetch("./fixtures/Jesus_be_the_center.json");
-
+                    const response = await fetch("./fixtures/index.json");
                     if (!response.ok) {
-                        throw new Error(
-                            `Could not load the song. HTTP ${response.status}`
-                        );
+                        throw new Error(`Could not load the song list (HTTP ${response.status})`);
                     }
 
-                    songJson = await response.text();
+                    const songs = await response.json();
+                    if (songs.length === 0) {
+                        throw new Error("No songs are listed in fixtures/index.json");
+                    }
 
-                    const song = JSON.parse(songJson);
-                    titleElement.textContent = song.songTitle;
-                    keyElement.value = song.sourceKey;
+                    for (const song of songs) {
+                        songElement.add(new Option(song.title, song.file));
+                    }
 
+                    songElement.addEventListener("change", loadSong);
                     keyElement.addEventListener("change", renderChart);
-
-                    renderChart();
+                    await loadSong();
                 } catch (error) {
                     titleElement.textContent = "MusicBook";
                     errorElement.textContent = String(error);

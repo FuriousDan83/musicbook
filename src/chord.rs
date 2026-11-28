@@ -6,6 +6,11 @@ const CHROMATIC_SCALE: [&str; 12] = [
     "F#", "G", "G#", "A", "A#", "B",
 ];
 
+const DISPLAY_SCALE: [&str; 12] = [
+    "C", "C♯", "D", "E♭", "E", "F",
+    "F♯", "G", "A♭", "A", "B♭", "B",
+];
+
 pub fn normalize_notation(note: &str) -> String {
     let spelling = note.replace('♯', "#").replace('♭', "b");
     let replacement = match spelling.as_str() {
@@ -105,7 +110,7 @@ fn transpose_note(note: &str, semitone_shift: isize) -> Result<String, String> {
     let shift = semitone_shift.rem_euclid(scale_len);
     let shifted_index = (index as isize + shift).rem_euclid(scale_len) as usize;
 
-    Ok(CHROMATIC_SCALE[shifted_index].to_owned())
+    Ok(DISPLAY_SCALE[shifted_index].to_owned())
 }
 
 pub fn format_chord(chord: &Chord) -> String {
