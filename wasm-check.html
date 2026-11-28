@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Musicbook WebAssembly Check</title>
+
+<label>
+    Target Key
+    <select id="key">
+        <option value="G">G</option>
+        <option value="A">A</option>
+    </select>
+</label>
+
+<pre id="output">Loading chart</pre>
+
+<script type="module">
+    import init, { build_chart_json } from "./pkg/musicbook.js";
+
+    const key = document.querySelector("#key");
+    const output = document.querySelector("#output");
+
+    try {
+        await init();
+
+        const response = await fetch("./fixtures/Jesus_be_the_center.json");
+        if (!response.ok) {
+            throw new Error(`Could not load the fixture (HTTP ${response.status})`);
+        }
+
+        const songJson = await response.text();
+
+        function showChart() {
+            try {
+                const chart = JSON.parse(build_chart_json(songJson, key.value));
+                output.textContent = JSON.stringify(chart, null, 2);
+            } catch (error) {
+                output.textContent = String(error);
+            }
+        }
+
+        key.addEventListener("change", showChart);
+        showChart();
+    } catch (error) {
+        output.textContent = String(error);
+    }
+</script>
+</html>

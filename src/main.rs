@@ -1,13 +1,8 @@
 use std::env;
 use std::fs;
 
-mod song;
-mod chart_line;
-mod chord;
-
-use crate::chart_line::render_line;
-use crate::chart_line::transpose_line;
-use crate::chord::calculate_shift_index;
+use musicbook::chart_line::render_line;
+use musicbook::chart::build_chart;
 
 fn main() {
 
@@ -16,39 +11,26 @@ fn main() {
       
    match load_song(&file_path) {
       Ok(song) => {
-        println!("{}\n", song.song_title);
         let source_key = song.source_key.as_str();
         let target_key = match env::args().nth(2) {
             Some(arg) => arg,
             None => source_key.to_string()
         };
 
-        let semitone_shift = match calculate_shift_index(&source_key, target_key.as_str()) {
-            Ok(index) => index,
-            Err(error) => {
-                eprintln!("Transposition error - {error}");
-                std::process::exit(1);
-            }
-        };
-        
-        for part_id in &song.song_structure {
-            match song.lookup(part_id) {
-                Some(part) => {
-                    println!("{}\n", part.label);
-                    for line in &part.lines {
-                        match transpose_line(line, semitone_shift) {
-                            Ok(line) => {
-                                let (c_line, l_line) = render_line(line);
-                                println!("{}\n{}\n",c_line, l_line);
-                            },
-                            Err(error) => {
-                                eprintln!("{error}");
-                                std::process::exit(1)
-                            }
-                        };
-                    }                 
+        match build_chart(&song, target_key.as_str()) {
+            Ok(sections) => {
+                for section in sections {
+                    println!("\n{}", section.label);
+
+                    for line in section.lines {
+                        let (chords, lyrics) = render_line(line);
+                        println!("{chords}\n{lyrics}");
+                    }
                 }
-                None => eprintln!("Unknown song part '{part_id}'")
+            }
+            Err(error) => {
+                eprintln!("Could not build chart: {error}");
+                std::process::exit(1);
             }
         }
       }
@@ -59,10 +41,10 @@ fn main() {
     }
 }
 
-fn load_song(file_path: &String) -> Result<song::Song, Box<dyn std::error::Error>> {
+fn load_song(file_path: &String) -> Result<musicbook::song::Song, Box<dyn std::error::Error>> {
 
    let contents = fs::read_to_string(file_path)?;
-   let song: song::Song = serde_json::from_str(&contents)?;
+   let song: musicbook::song::Song = serde_json::from_str(&contents)?;
    
    Ok(song)
 }

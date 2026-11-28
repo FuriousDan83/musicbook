@@ -23,7 +23,7 @@ pub struct SongPart {
     pub lines: Vec<String>
 }
 
-#[derive(Debug)]
+#[derive(Debug,serde::Serialize)]
 pub enum LinePiece {
     Lyric(String),
     Chord(String)
