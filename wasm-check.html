@@ -1,47 +1,310 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<meta charset="utf-8">
-<title>Musicbook WebAssembly Check</title>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initia-scale=1">
 
-<label>
-    Target Key
-    <select id="key">
-        <option value="G">G</option>
-        <option value="A">A</option>
-    </select>
-</label>
+        <title>MusicBook</title>
 
-<pre id="output">Loading chart</pre>
-
-<script type="module">
-    import init, { build_chart_json } from "./pkg/musicbook.js";
-
-    const key = document.querySelector("#key");
-    const output = document.querySelector("#output");
-
-    try {
-        await init();
-
-        const response = await fetch("./fixtures/Jesus_be_the_center.json");
-        if (!response.ok) {
-            throw new Error(`Could not load the fixture (HTTP ${response.status})`);
-        }
-
-        const songJson = await response.text();
-
-        function showChart() {
-            try {
-                const chart = JSON.parse(build_chart_json(songJson, key.value));
-                output.textContent = JSON.stringify(chart, null, 2);
-            } catch (error) {
-                output.textContent = String(error);
+        <style>
+            :root {
+                color-scheme: light dark;
+                font-family:  system-ui, sans-serif;
             }
-        }
 
-        key.addEventListener("change", showChart);
-        showChart();
-    } catch (error) {
-        output.textContent = String(error);
-    }
-</script>
+            body {
+                max-width: 900px;
+                margin: 0 auto;
+                padding: 1rem;
+            }
+
+            header {
+                position: sticky;
+                top: 0;
+                z-index: 1;
+
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1rem;
+
+                padding: 0.75rem 0;
+                background: Canvas;
+                border-bottom: 1px solid color-mix(in srgb, CanvasText 20%, transparent);
+            }
+
+            h1 {
+                margin: 0;
+                font-size: 1.5rem;
+            }
+
+            label {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+            select {
+                min-width: 5rem;
+                padding: 0.55rem 0.75rem;
+                font: inherit;
+            }
+
+            main {
+                padding-bottom: 4rem;
+            }
+
+            section {
+                margin-top: 2rem;
+            }
+
+            h2 {
+                margin-bottom: 1rem;
+                font-size: 1.1rem;
+                color: color-mix(in srgb, CanvasText 70%, transparent);
+            }
+
+            .chart-line {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: end;
+                margin-bottom: 0.75rem;
+                line-height: 1.35;
+            }
+
+            .segment {
+                display: inline-grid;
+                grid-template-rows: 1.35em, 1.35em;
+                white-space: pre;
+            }
+
+            .chord {
+                grid-row: 1;
+                min-width: max-content;
+                padding-right: 0.6rem;
+
+                color: #2563eb;
+                font-weight: 700;
+            }
+
+            .lyric {
+                grid-row: 2;
+                min-height: 1.35em;
+            }
+
+            #error {
+                padding: 1rem;
+                color: #b91c1c;
+                white-space: pre-wrap;
+            }
+
+            @media (min-width: 700px) {
+                body {
+                    padding: 1.5rem 2rem;
+                }
+
+                h1 {
+                    font-size: 1.8rem;
+                }
+
+                .chart-line {
+                    font-size: 1.15rem;
+                }
+            }
+
+            @media print {
+                header {
+                    position: static;
+                }
+
+                label {
+                    display: none;
+                }
+
+                body {
+                    max-width: none;
+                }
+
+                section {
+                    break-inside: avoid;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <header>
+            <h1 id="song-title">Loading song...</h1>
+
+            <label>
+                Key1
+                <select id="key">
+                    <option>C</option>
+                    <option>C#</option>
+                    <option>D</option>
+                    <option>Eb</option>
+                    <option>E</option>
+                    <option>F</option>
+                    <option>F#</option>
+                    <option>G</option>
+                    <option>G#</option>
+                    <option>Ab</option>
+                    <option>A</option>
+                    <option>Bb</option>
+                    <option>B</option>
+                </select>
+            </label>
+        </header>
+
+        <div id="error" hidden></div>
+        <main id="chart"></main>
+
+        <script type="module">
+            import init, { build_chart_json } from "./pkg/musicbook.js";
+
+            const titleElement = document.querySelector("#song-title");
+            const keyElement = document.querySelector("#key");
+            const chartElement = document.querySelector("#chart");
+            const errorElement = document.querySelector("#error");
+
+            let songJson = "";
+
+            function createSegment(chord = "", lyric = "") {
+                const segmentElement = document.createElement("span");
+                segmentElement.className = "segment";
+
+                const chordElement = document.createElement("span");
+                chordElement.className = "chord";
+                chordElement.textContent = chord;
+
+                const lyricElement = document.createElement("span");
+                lyricElement.className = "lyric";
+                lyricElement.textContent = lyric;
+
+                segmentElement.append(chordElement, lyricElement);
+
+                return segmentElement;
+            }
+
+            function groupLinePieces(pieces) {
+                const segments = [];
+                let current = null;
+
+                for (const piece of pieces) {
+                    if ("Chord" in piece) {
+                        if (current !== null) {
+                            segments.push(current);
+                        }
+
+                        current = {
+                            chord: piece.Chord,
+                            lyric: ""
+                        };
+                    }
+
+                    if ("Lyric" in piece) {
+                        if (current === null) {
+                            current = {
+                                chord: "",
+                                lyric: ""
+                            };
+                        }
+
+                        current.lyric += piece.Lyric;
+                    }
+                }
+
+                if (current !== null) {
+                    segments.push(current);
+                }
+
+                return segments;
+            }
+
+            function createChartLine(pieces) {
+                const lineElement = document.createElement("div");
+                lineElement.className = "chart-line";
+
+                const segments = groupLinePieces(pieces);
+
+                for (const segment of segments) {
+                    lineElement.append(
+                        createSegment(segment.chord, segment.lyric)
+                    );
+                }
+
+                return lineElement;
+            }
+
+            function renderChart() {
+                const previousScrollPosition = window.scrollY;
+
+                try {
+                    const sections = JSON.parse(
+                        build_chart_json(songJson, keyElement.value)
+                    );
+
+                    const newChart = document.createDocumentFragment();
+
+                    for (const section of sections) {
+                        const sectionElement = document.createElement("section");
+
+                        const headingElement = document.createElement("h2");
+                        headingElement.textContent = section.label;
+                        sectionElement.append(headingElement);
+
+                        for (const line of section.lines) {
+                            sectionElement.append(createChartLine(line));
+                        }
+
+                        newChart.append(sectionElement);
+                    }
+
+                    chartElement.replaceChildren(newChart);
+                    errorElement.hidden = true;
+
+                    requestAnimationFrame(() => {
+                        window.scrollTo({
+                            top: previousScrollPosition,
+                            behaviour: "instant"
+                        });
+                    });
+                } catch (error) {
+                    errorElement.textContent = String(error);
+                    errorElement.hidden = false;
+                }
+            }
+
+            async function start() {
+                try {
+                    await init();
+
+                    const response = await fetch("./fixtures/Jesus_be_the_center.json");
+
+                    if (!response.ok) {
+                        throw new Error(
+                            `Could not load the song. HTTP ${response.status}`
+                        );
+                    }
+
+                    songJson = await response.text();
+
+                    const song = JSON.parse(songJson);
+                    titleElement.textContent = song.songTitle;
+                    keyElement.value = song.sourceKey;
+
+                    keyElement.addEventListener("change", renderChart);
+
+                    renderChart();
+                } catch (error) {
+                    titleElement.textContent = "MusicBook";
+                    errorElement.textContent = String(error);
+                    errorElement.hidden = false;
+                }
+            }
+
+            start();
+        </script>
+
+    </body>
 </html>
