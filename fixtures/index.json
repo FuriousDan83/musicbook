@@ -1,10 +1,18 @@
 [
     {
-        "file": "test_song.json",
-        "title": "Test Song"
+        "file": "god_youre_so_good_bb.json",
+        "title": "God, You're so good"
     },
     {
-        "file": "jesus_be_the_center.json",
-        "title": "Jesus, Be the Center"
+        "file": "how_great_is_our_god_bb_transpose.json",
+        "title": "How great is our God"
+    },
+    {
+        "file": "i_am_who_you_say_i_am_g.json",
+        "title": "I am who You say I am"
+    },
+    {
+        "file": "not_i_but_through_christ_in_me_c.json",
+        "title": "Not I but through Christ in me"
     }
 ]

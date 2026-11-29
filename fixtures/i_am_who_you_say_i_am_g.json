@@ -1,0 +1,102 @@
+{
+  "songTitle": "I Am Who You Say I Am (G)",
+  "sourceKey": "G",
+  "sourceKeyMode": "major",
+  "sourceKeyStatus": "heading",
+  "songStructure": [
+    "part-1",
+    "part-2",
+    "part-3",
+    "part-4",
+    "part-5",
+    "part-6",
+    "part-7",
+    "part-8"
+  ],
+  "songParts": {
+    "part-1": {
+      "label": "Intro",
+      "lines": [
+        "[G]       [G] G       G"
+      ]
+    },
+    "part-2": {
+      "label": "Verse 1",
+      "lines": [
+        "[G]Who am I that the highest King",
+        "Would welcome[Em] me?[D][G]",
+        "I was lost,[G] but He brought me in",
+        "Oh, His love f[Em]or m[D]e[C]",
+        "Oh, His love f[Em]or m[D]e[C]"
+      ]
+    },
+    "part-3": {
+      "label": "Chorus",
+      "lines": [
+        "Who the Son sets[G] free",
+        "Oh, is free [D]indeed",
+        "[Em]  [D] C               G",
+        "I'm a child of God, yes, I am"
+      ]
+    },
+    "part-4": {
+      "label": "Verse 2",
+      "lines": [
+        "[G]Free at last, He has ransomed me",
+        "His grac[Em]e runs[D] deep[G]",
+        "Wh[G]ile I was a slave to sin",
+        "Jesus died f[Em]or [D]me[C]",
+        "Yes, He died fo[Em]r me[D][C]"
+      ]
+    },
+    "part-5": {
+      "label": "Chorus",
+      "lines": [
+        "Who the Son sets[G] free",
+        "Oh, is free [D]indeed",
+        "[Em]  [D] C               G",
+        "I'm a child of God, yes, I am",
+        "In my Father's[G] house",
+        "There's a place fo[D]r me"
+      ]
+    },
+    "part-6": {
+      "label": "Section 6",
+      "lines": [
+        "[Em]   [D] C                G",
+        "I'm a child of God, yes, I am"
+      ]
+    },
+    "part-7": {
+      "label": "Middle 8",
+      "lines": [
+        "I am chosen[Em], not forsaken[D/F#]",
+        "I a[G]m who You say I am[C]",
+        "You are for m[Em]e, not against me[D/F#]",
+        "I a[G]m who You say I am[C]",
+        "I am chosen[Em], not forsaken[D/F#]",
+        "I a[G]m who You say I am[C]",
+        "You are for m[Em]e, not against me[D/F#]",
+        "I a[G]m who You say I am[C]",
+        "I a[Em]m who You say I a[D]m[C]"
+      ]
+    },
+    "part-8": {
+      "label": "Chorus",
+      "lines": [
+        "Who the Son sets[G] free",
+        "Oh, is free [D]indeed",
+        "[Em]  [D] C               G",
+        "I'm a child of God, yes, I am",
+        "In my Father's[G] house",
+        "There's a place fo[D]r me",
+        "[Em]   [D] C                G",
+        "I'm a child of God, yes, I am",
+        "In my Father's[G] house",
+        "There's a place fo[D]r me",
+        "[Em]   [D] C                G",
+        "I'm a child of God, yes, I am"
+      ]
+    }
+  }
+}

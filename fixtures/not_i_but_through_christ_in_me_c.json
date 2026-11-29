@@ -1,0 +1,122 @@
+{
+  "songTitle": "Not I, But Through Christ in Me (C)",
+  "sourceKey": "C",
+  "sourceKeyMode": "major",
+  "sourceKeyStatus": "heading",
+  "songStructure": [
+    "part-1",
+    "part-2",
+    "part-3",
+    "part-4",
+    "part-5",
+    "part-6",
+    "part-7",
+    "part-8",
+    "part-9",
+    "part-10",
+    "part-11"
+  ],
+  "songParts": {
+    "part-1": {
+      "label": "Intro",
+      "lines": [
+        "[C]       [F6/A]    [C/G]    [F6/A]"
+      ]
+    },
+    "part-2": {
+      "label": "Verse 1",
+      "lines": [
+        "What gift of grace[C] is Jesus my redeemer,[F]",
+        "There is no more f[C]or heaven now to give[Am][G]",
+        "He is my joy, m[C]y righteousness, and freedom[F]",
+        "My steadfast love,[C]",
+        "my deep [G]and boundless peace[C]"
+      ]
+    },
+    "part-3": {
+      "label": "Chorus 1",
+      "lines": [
+        "To this I hold,[F] my hope is only Jesus[C]",
+        "[C/E]For my lif[F]e is wholl[C]y bound to his[Gsus][G]",
+        "Oh how strange an[C]d divine,[Dm7]",
+        "I can sin[C/E]g: all is mine![F]",
+        "Yet not I[C/G], but through Christ i[Gsus]n me[G][C]",
+        "[C]      [F6/A]    [C/G]    [F6/A]"
+      ]
+    },
+    "part-4": {
+      "label": "Verse 2",
+      "lines": [
+        "The night is dar[C]k, but I am not forsaken[F]",
+        "For by my side[C], the Saviour He will st[Am]ay[G]",
+        "I labour[C] on in weakness and rejoicing[F]",
+        "For in my nee[C]d, His power i[G]s displayed[C]"
+      ]
+    },
+    "part-5": {
+      "label": "Chorus 2",
+      "lines": [
+        "To this I hold,[F] my Shepherd will defend me[C]",
+        "[C/E]Through the deepest [F]valley He wi[C]ll lead[Gsus][G]"
+      ]
+    },
+    "part-6": {
+      "label": "Section 6",
+      "lines": [
+        "Oh the night [C]has been won,[Dm7]",
+        "and I sha[C/E]ll overcome![F]",
+        "Yet not I[C/G], but through Christ i[Gsus]n me[G][C]",
+        "[C]      [F6/A]    [C/G]    [F6/A]"
+      ]
+    },
+    "part-7": {
+      "label": "Verse 3",
+      "lines": [
+        "No fate I dread, [C]I know I am forgiven[F]",
+        "The future sur[C]e, the price it has been[Am] paid[G]",
+        "For Jesus ble[C]d and suffered for my pardon[F]",
+        "And He was raised[C] to overthrow [G]the grave[C]"
+      ]
+    },
+    "part-8": {
+      "label": "Chorus 3",
+      "lines": [
+        "To this I hold,[F] my sin has been defeated[C]",
+        "[C/E]Jesus now[F] and ever is [C]my plea[Gsus][G]",
+        "Oh the cha[C]ins are released[Dm7],",
+        "I can sin[C/E]g: I am free![F]",
+        "Yet not I[C/G], but through Christ i[Gsus]n me[G][C]",
+        "[C]      [F6/A]    [C/G]    [F6/A]"
+      ]
+    },
+    "part-9": {
+      "label": "Verse 4",
+      "lines": [
+        "With every breath, I l[C]ong to follow Jesus[F]",
+        "For He has said[C] that He will bring me h[Am]ome[G]",
+        "And day by day [C]I know He will renew me[F]",
+        "Until I stand[C] with joy befo[G]re the throne[C]"
+      ]
+    },
+    "part-10": {
+      "label": "Chorus 4",
+      "lines": [
+        "To this I hold,[F] my hope is only Jesus[C]",
+        "[C/E]All the g[F]lory ev[C]ermore to Him[Gsus][G]",
+        "When the race is c[C]omplete,[Dm7]",
+        "still my li[C/E]ps shall repeat:[F]",
+        "Yet not I[C/G], but through Christ i[Gsus]n me![G][C]"
+      ]
+    },
+    "part-11": {
+      "label": "Outro",
+      "lines": [
+        "When the race[C] is complete,[Dm7]",
+        "still my lip[C/E]s shall repeat:[F]",
+        "Yet not I,[C/G] but through Christ [Gsus]in me![G][Am][F]",
+        "Yet not I[C/G], but through Christ i[Gsus]n  me![G][Am][F]",
+        "Yet not I[C/G], but through Christ i[Gsus]n me![G][C]"
+      ]
+    }
+  }
+}
