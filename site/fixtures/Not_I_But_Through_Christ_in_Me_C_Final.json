@@ -1,0 +1,116 @@
+{
+  "songTitle": "Not I, But Through Christ in Me (C)",
+  "sourceKey": "C",
+  "sourceKeyMode": "major",
+  "sourceKeyStatus": "heading",
+  "songStructure": [
+    "intro",
+    "verse-1",
+    "chorus-1",
+    "verse-2",
+    "chorus-2",
+    "verse-3",
+    "chorus-3",
+    "verse-4",
+    "chorus-4",
+    "outro"
+  ],
+  "songParts": {
+    "intro": {
+      "label": "Intro",
+      "lines": [
+        "[C]         [F6/A]   [C/G]   [F6/A]"
+      ]
+    },
+    "verse-1": {
+      "label": "Verse",
+      "lines": [
+        "What gift of gr[C]ace is Jesus my red[F]eemer,",
+        "There is no m[C]ore for heaven [Am]now to g[G]ive",
+        "He is my [C]joy, my righteousness, and fr[F]eedom",
+        "My steadfast l[C]ove,",
+        "my d[G]eep and boundless p[C]eace"
+      ]
+    },
+    "chorus-1": {
+      "label": "Chorus",
+      "lines": [
+        "To this I h[F]old, my hope is only J[C]esus",
+        "[C/E]For my l[F]ife is w[C]holly bound to [Gsus]his   [G]",
+        "Oh how str[C]ange and di[Dm7]vine,",
+        "I can [C/E]sing: all is m[F]ine!",
+        "Yet n[C/G]ot I, but through [Gsus]Christ [G]in [C]me",
+        "[C]         [F6/A]   [C/G]   [F6/A]"
+      ]
+    },
+    "verse-2": {
+      "label": "Verse",
+      "lines": [
+        "The night is d[C]ark, but I am not for[F]saken",
+        "For by my s[C]ide, the Saviour [Am]He will s[G]tay",
+        "I labour [C]on in weakness and re[F]joicing",
+        "For in my n[C]eed, His p[G]ower is disp[C]layed"
+      ]
+    },
+    "chorus-2": {
+      "label": "Chorus",
+      "lines": [
+        "To this I h[F]old, my Shepherd will def[C]end me",
+        "[C/E]Through the d[F]eepest v[C]alley He will [Gsus]lead [G]",
+        "Oh the n[C]ight has been [Dm7]won",
+        "and I [C/E]shall overc[F]ome!",
+        "Yet n[C/G]ot I, but through [Gsus]Christ [G]in [C]me",
+        "[C]         [F6/A]   [C/G]   [F6/A]"
+      ]
+    },
+    "verse-3": {
+      "label": "Verse",
+      "lines": [
+        "No fate I d[C]read, I know I am for[F]given",
+        "The future s[C]ure, the price it [Am]has been [G]paid",
+        "For Jesus b[C]led and suffered for my p[F]ardon",
+        "And He was r[C]aised to o[G]verthrow the g[C]rave"
+      ]
+    },
+    "chorus-3": {
+      "label": "Chorus",
+      "lines": [
+        "To this I h[F]old, my sin has been def[C]eated",
+        "[C/E]Jesus [F]now and e[C]ver is my [Gsus]plea [G]",
+        "Oh the ch[C]ains are re[Dm7]leased,",
+        "I can [C/E]sing: I am fr[F]ee!",
+        "Yet n[C/G]ot I, but through [Gsus]Christ [G]in [C]me",
+        "[C]         [F6/A]   [C/G]   [F6/A]"
+      ]
+    },
+    "verse-4": {
+      "label": "Verse",
+      "lines": [
+        "With every br[C]eath, I long to follow J[F]esus",
+        "For He has [C]said that He will [Am]bring me h[G]ome",
+        "And day by [C]day I know He will ren[F]ew me",
+        "Until I st[C]and with j[G]oy before the th[C]rone"
+      ]
+    },
+    "chorus-4": {
+      "label": "Chorus",
+      "lines": [
+        "To this I h[F]old, my hope is only J[C]esus",
+        "[C/E]All the g[F]lory [C]evermore to [Gsus]Him [G]",
+        "When the r[C]ace is comp[Dm7]lete,",
+        "still my [C/E]lips shall rep[F]eat:",
+        "Yet n[C/G]ot I, but through [Gsus]Christ [G]in [C]me"
+      ]
+    },
+    "outro": {
+      "label": "Outro",
+      "lines": [
+        "When the r[C]ace is comp[Dm7]lete,",
+        "still my [C/E]lips shall rep[F]eat:",
+        "Yet n[C/G]ot I, but through [Gsus]Christ [G]in [Am]me! [F]",
+        "Yet n[C/G]ot I, but through [Gsus]Christ [G]in [Am]me! [F]",
+        "Yet n[C/G]ot I, but through [Gsus]Christ [G]in [C]me!"
+      ]
+    }
+  }
+}
