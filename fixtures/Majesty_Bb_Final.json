@@ -1,0 +1,62 @@
+{
+  "songTitle": "Majesty (Bb)",
+  "sourceKey": "Bb",
+  "sourceKeyMode": "major",
+  "sourceKeyStatus": "heading",
+  "songStructure": [
+    "verse-1",
+    "chorus-1",
+    "verse-2",
+    "chorus-1",
+    "chorus-2",
+    "outro"
+  ],
+  "songParts": {
+    "verse-1": {
+      "label": "Verse",
+      "lines": [
+        "[Gm]Here [F]I [Eb2]am, [Bb9/D]humbled by your majes[Eb2]ty",
+        "[Bb]Covered by your grace so fr[F]ee [F/A]",
+        "[Gm]Here [F]I [Eb2]am, [Bb9/D]knowing I'm a sinful [Eb2]man",
+        "[Bb]Covered by the blood of the La[F]mb. [F/A]",
+        "[Gm]Now [F]I've [Bb]found the greatest love of [Gm]all [Eb]is  mi[Bb]ne",
+        "Since you laid down you [Cm]life",
+        "the greatest sacrif[Eb]ice. [F4/Eb][Eb][F4/Eb]"
+      ]
+    },
+    "verse-2": {
+      "label": "Verse",
+      "lines": [
+        "[Gm]Here [F]I [Eb2]am, [Bb9/D]humbled by the love th[Eb2]at you give",
+        "[Bb]Forgiven so that I can forg[F]ive [F/A]",
+        "[Gm]Here [F]I [Eb2]stand, [Bb9/D]knowing that I'm your desi[Eb2]re",
+        "[Bb]Sanctified by glory anb [F]fire. [F/A]",
+        "[Gm]Now [F]I've [Bb]found the greatest love of [Gm]all [Eb]is  mi[Bb]ne",
+        "Since you laid down you [Cm]life",
+        "the greatest sacrif[Eb]ice. [F4/Eb][Eb][F4/Eb]"
+      ]
+    },
+    "chorus-1": {
+      "label": "Chorus",
+      "lines": [
+        "[Bb]Majest[F/A]y,   [Gm]Ma -[Gm7/F]jes -[Eb]ty",
+        "Your gr[Bb]ace has found me just as I am[F/A]",
+        "Empty [Gm]handed, but [Gm7/F]alive in your [Eb]han[F4/Eb]ds.[Eb]"
+      ]
+    },
+    "chorus-2": {
+      "label": "Chorus",
+      "lines": [
+        "[Bb]Majest[F/A]y,   [Gm]Ma -[Gm7/F]jes -[Eb]ty",
+        "For[Bb]ever I am changed by you lo[F/A]ve",
+        "In the pr[Gm]esence of your [Gm7/F]majes - [Eb]ty."
+      ]
+    },
+    "outro": {
+      "label": "Outro",
+      "lines": [
+        "[F4/Eb]  [Eb]  [F4/Eb]  [Bb]"
+      ]
+    }
+  }
+}
