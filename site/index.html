@@ -140,6 +140,18 @@
                     color: #000;
                 }
             }
+
+            @media screen and (orientation: landscape) and (min-width: 900px) {
+                [data-stage-chart] {
+                    display: block;
+                    column-count: 2;
+                    column-gap: 2rem;
+                }
+
+                [data-stage-chart] section {
+                    break-inside: avoid-column;
+                }
+            }
         </style>
     </head>
 
@@ -172,7 +184,7 @@
         </header>
 
         <div id="error" hidden></div>
-        <main id="chart"></main>
+        <main id="chart" data-stage-chart></main>
 
         <script type="module">
             import init, { build_chart_json } from "./pkg/musicbook.js";
